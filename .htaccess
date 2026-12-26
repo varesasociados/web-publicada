@@ -20,34 +20,38 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{SERVER_PORT} !=443
 RewriteRule ^(.*)$ https://www.abogadosenpolonia.com/$1 [R=301,L,NE]
 
+# Las redirecciones van directas a https en el dominio definitivo
+RewriteCond %{HTTP_HOST} ^www\.abogadosenpolonia\.com$ [NC]
+RewriteRule ^ - [E=B:https://www.abogadosenpolonia.com]
+
 # Inicio
-RewriteRule ^$ /es [R=301,L]
-RewriteRule ^index\.(php|html?)$ /es [R=301,L]
+RewriteRule ^$ %{ENV:B}/es [R=301,L]
+RewriteRule ^index\.(php|html?)$ %{ENV:B}/es [R=301,L]
 # Sin barra final
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+)/$ /$1 [R=301,L,NE]
+RewriteRule ^(.+)/$ %{ENV:B}/$1 [R=301,L,NE]
 
 # Direcciones antiguas
-RewriteRule ^es/(abogados-en-polonia|inicio)$ /es [R=301,L]
-RewriteRule ^en/main$ /en [R=301,L]
-RewriteRule ^pl/strona-glowna$ /pl [R=301,L]
-RewriteRule ^es/news$ /es/novedades [R=301,L]
-RewriteRule ^es/(covid-19|marzo-2022-ayuda-los-refugiados-de-guerra-en-ucrania|la-mejor-opcion-para-sus-asuntos-legales-en-polonia-descubra-por-que|node/(36|39))$ /es/nuestro-despacho [R=301,L]
-RewriteRule ^en/(covid-19|march-2022-aid-war-refugees-ukraine|best-choice-your-legal-matters-between-spain-and-poland-find-out-why|node/(36|39))$ /en/office [R=301,L]
-RewriteRule ^pl/(covid-19|marzec-2022-pomoc-dla-uchodzcow-wojennych-na-ukrainie|najlepsza-pomoc-prawna-w-sprawach-w-hiszpanii-dowiedz-sie-dlaczego|kancelaria-w-mediach|widea|node/(36|39))$ /pl/kancelaria [R=301,L]
-RewriteRule ^pl/(katalog-uslug|okazje-biznesowe|node/37)$ /pl/firmy [R=301,L]
-RewriteRule ^es/node/37$ /es/empresas [R=301,L]
-RewriteRule ^en/node/37$ /en/companies [R=301,L]
-RewriteRule ^es/node/34$ /es/politica-de-proteccion-de-datos-personales [R=301,L]
-RewriteRule ^en/node/34$ /en/privacy [R=301,L]
-RewriteRule ^pl/(proteccion-de-datos-personales|node/34)$ /pl/polityka-prywatnosci [R=301,L]
-RewriteRule ^es/taxonomy/term/\d+$ /es/novedades [R=301,L,QSD]
-RewriteRule ^(pl|en)/taxonomy/term/\d+$ /$1/news [R=301,L,QSD]
-RewriteRule ^(es|pl|en)/sitemap\.xml$ /sitemap.xml [R=301,L]
-RewriteRule ^es/news/(szybkie-porownanie-podatkowe-miedzy-hiszpania-polska-spolki-i-osoby-samozatrudnione)$ /pl/news/$1 [R=301,L]
+RewriteRule ^es/(abogados-en-polonia|inicio)$ %{ENV:B}/es [R=301,L]
+RewriteRule ^en/main$ %{ENV:B}/en [R=301,L]
+RewriteRule ^pl/strona-glowna$ %{ENV:B}/pl [R=301,L]
+RewriteRule ^es/news$ %{ENV:B}/es/novedades [R=301,L]
+RewriteRule ^es/(covid-19|marzo-2022-ayuda-los-refugiados-de-guerra-en-ucrania|la-mejor-opcion-para-sus-asuntos-legales-en-polonia-descubra-por-que|node/(36|39))$ %{ENV:B}/es/nuestro-despacho [R=301,L]
+RewriteRule ^en/(covid-19|march-2022-aid-war-refugees-ukraine|best-choice-your-legal-matters-between-spain-and-poland-find-out-why|node/(36|39))$ %{ENV:B}/en/office [R=301,L]
+RewriteRule ^pl/(covid-19|marzec-2022-pomoc-dla-uchodzcow-wojennych-na-ukrainie|najlepsza-pomoc-prawna-w-sprawach-w-hiszpanii-dowiedz-sie-dlaczego|kancelaria-w-mediach|widea|node/(36|39))$ %{ENV:B}/pl/kancelaria [R=301,L]
+RewriteRule ^pl/(katalog-uslug|okazje-biznesowe|node/37)$ %{ENV:B}/pl/firmy [R=301,L]
+RewriteRule ^es/node/37$ %{ENV:B}/es/empresas [R=301,L]
+RewriteRule ^en/node/37$ %{ENV:B}/en/companies [R=301,L]
+RewriteRule ^es/node/34$ %{ENV:B}/es/politica-de-proteccion-de-datos-personales [R=301,L]
+RewriteRule ^en/node/34$ %{ENV:B}/en/privacy [R=301,L]
+RewriteRule ^pl/(proteccion-de-datos-personales|node/34)$ %{ENV:B}/pl/polityka-prywatnosci [R=301,L]
+RewriteRule ^es/taxonomy/term/\d+$ %{ENV:B}/es/novedades [R=301,L,QSD]
+RewriteRule ^(pl|en)/taxonomy/term/\d+$ %{ENV:B}/$1/news [R=301,L,QSD]
+RewriteRule ^(es|pl|en)/sitemap\.xml$ %{ENV:B}/sitemap.xml [R=301,L]
+RewriteRule ^es/news/(szybkie-porownanie-podatkowe-miedzy-hiszpania-polska-spolki-i-osoby-samozatrudnione)$ %{ENV:B}/pl/news/$1 [R=301,L]
 # Las páginas internas no se abren por su ruta física
 RewriteCond %{THE_REQUEST} \s/paginas/((?:es|pl|en)[^\s?]*?)(?:-p\d+)?\.html[\s?]
-RewriteRule ^paginas/ /%1 [R=301,L]
+RewriteRule ^paginas/ %{ENV:B}/%1 [R=301,L]
 
 # Listados: ?page=N
 RewriteCond %{QUERY_STRING} (?:^|&)page=1(?:&|$)
