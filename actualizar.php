@@ -34,16 +34,16 @@ $l = fopen("$est/turno", 'c+'); if (!$l || !flock($l, LOCK_EX | LOCK_NB)) exit("
 clearstatcache(); $ult = (int) stream_get_contents($l); if (time() - $ult < CADA) exit("al día\n");
 ftruncate($l, 0); rewind($l); fwrite($l, (string) time()); fflush($l);
 
-$v = baja('https://raw.githubusercontent.com/' . REPO . '/main/version.txt?t=' . time()); $v = trim((string) $v);
-if (!preg_match('/^[0-9a-f]{12,64}$/', $v)) exit("sin conexión con el almacén\n");
+$v = preg_match('~([0-9a-f]{40}) refs/heads/main\b~', (string) baja('https://github.com/' . REPO . '.git/info/refs?service=git-upload-pack'), $m) ? $m[1] : '';
+if ($v === '') exit("sin conexión con el almacén\n");
 if ($v === trim((string) @file_get_contents("$est/version"))) exit("al día $v\n");
 
-$zip = baja('https://codeload.github.com/' . REPO . '/zip/refs/heads/main'); if ($zip === null) exit("no se ha podido descargar\n");
+$zip = baja('https://codeload.github.com/' . REPO . '/zip/' . $v); if ($zip === null) exit("no se ha podido descargar\n");
 $tmp = $est . '/tmp'; borra($tmp); mkdir($tmp, 0700); file_put_contents("$tmp/w.zip", $zip); unset($zip);
 $z = new ZipArchive(); if ($z->open("$tmp/w.zip") !== true) { borra($tmp); exit("descarga dañada\n"); }
 $z->extractTo("$tmp/w"); $z->close();
 $or = (glob("$tmp/w/*", GLOB_ONLYDIR) ?: [''])[0];
-if (trim((string) @file_get_contents("$or/version.txt")) !== $v || !is_file("$or/paginas/es.html") || !is_file("$or/.htaccess")) { borra($tmp); exit("versión incompleta\n"); }
+if (!is_file("$or/paginas/es.html") || !is_file("$or/.htaccess")) { borra($tmp); exit("versión incompleta\n"); }
 $hay = lista($or); $n = 0;
 usort($hay, function ($a, $b) { return [strpos($a, 'assets/') !== 0, $a] <=> [strpos($b, 'assets/') !== 0, $b]; }); // primero estilos y fotos
 foreach ($hay as $f) {
