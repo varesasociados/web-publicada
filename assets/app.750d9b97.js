@@ -17,7 +17,7 @@ en:['Sending…','Message sent. We have emailed you a confirmation.','Your messa
 f.onsubmit=async e=>{e.preventDefault();if(bt.disabled)return;bt.disabled=true;ms.className='';ms.textContent=X[0];const v=i=>D.getElementById(i).value,q=new URLSearchParams({nombre:v('name'),email:v('email'),mensaje:v('message'),web:v('web'),acepta:D.getElementById('c').checked?'1':'',idioma:L,t:Math.round((Date.now()-t0)/1000)});let ok=false;
 try{const r=await fetch('/enviar.php',{method:'POST',body:q});ok=r.ok&&(await r.json()).ok===true}catch(_){}
 ms.className=ok?'bien':'mal';ms.textContent=X[ok?1:2];if(ok)f.reset();bt.disabled=false}}
-/* pide al servidor que compruebe si hay una versión nueva (como mucho cada cinco minutos) */
+/* pide al servidor que compruebe si hay una versión nueva (como mucho una vez por minuto) */
 setTimeout(()=>{fetch('/actualizar.php',{method:'POST',keepalive:true}).catch(()=>{})},4000);
 
 /* pases: avanzan solos, se paran al leer */

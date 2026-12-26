@@ -5,7 +5,7 @@ declare(strict_types=1);
 @set_time_limit(180); ignore_user_abort(true);
 header('Content-Type: text/plain; charset=utf-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex');
 const REPO = 'varesasociados/web-publicada';
-const CADA = 300; // segundos mínimos entre comprobaciones
+const CADA = 60; // segundos mínimos entre comprobaciones
 const PHP_PERMITIDOS = ['enviar.php', 'actualizar.php'];
 
 function baja(string $url): ?string {
