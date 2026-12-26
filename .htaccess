@@ -50,11 +50,23 @@ RewriteCond %{THE_REQUEST} \s/paginas/((?:es|pl|en)[^\s?]*?)(?:-p\d+)?\.html[\s?
 RewriteRule ^paginas/ /%1 [R=301,L]
 
 # Listados: ?page=N
-RewriteCond %{QUERY_STRING} (?:^|&)page=([1-9]\d?)(?:&|$)
-RewriteCond %{DOCUMENT_ROOT}/paginas/$1-p%1.html -f
-RewriteRule ^((?:es/novedades)|(?:(?:pl|en)/news))$ /paginas/$1-p%1.html [L]
-# Resto de páginas
-RewriteCond %{DOCUMENT_ROOT}/paginas/$1.html -f
+RewriteCond %{QUERY_STRING} (?:^|&)page=1(?:&|$)
+RewriteRule ^es/novedades$ /paginas/es/novedades-p1.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=2(?:&|$)
+RewriteRule ^es/novedades$ /paginas/es/novedades-p2.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=3(?:&|$)
+RewriteRule ^es/novedades$ /paginas/es/novedades-p3.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=4(?:&|$)
+RewriteRule ^es/novedades$ /paginas/es/novedades-p4.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=5(?:&|$)
+RewriteRule ^es/novedades$ /paginas/es/novedades-p5.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=1(?:&|$)
+RewriteRule ^pl/news$ /paginas/pl/news-p1.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=2(?:&|$)
+RewriteRule ^pl/news$ /paginas/pl/news-p2.html [L]
+RewriteCond %{QUERY_STRING} (?:^|&)page=3(?:&|$)
+RewriteRule ^pl/news$ /paginas/pl/news-p3.html [L]
+# Resto de páginas (si no existe el archivo, sale la página de error)
 RewriteRule ^((?:es|pl|en)(?:/[A-Za-z0-9_-]+){0,2})$ /paginas/$1.html [L]
 </IfModule>
 
