@@ -7,7 +7,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 
-const DESPACHO  = ['info@abogadosenpolonia.com', 'j.a.godoy@abogadosenpolonia.com'];
+const DESPACHO  = ['j.a.godoy@abogadosenpolonia.com']; // info@ es un alias de este buzón
 const REMITENTE = 'info@abogadosenpolonia.com';
 
 function fin(int $codigo, bool $ok): void { http_response_code($codigo); echo json_encode(['ok' => $ok]); exit; }
