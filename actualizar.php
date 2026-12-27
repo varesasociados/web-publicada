@@ -6,7 +6,7 @@ declare(strict_types=1);
 header('Content-Type: text/plain; charset=utf-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex');
 const REPO = 'varesasociados/web-publicada';
 const CADA = 60; // segundos mínimos entre comprobaciones
-const PHP_PERMITIDOS = ['enviar.php', 'actualizar.php'];
+const PHP_PERMITIDOS = ['enviar.php', 'actualizar.php', 'resenas.php'];
 
 function baja(string $url): ?string {
     if (function_exists('curl_init')) {
