@@ -83,7 +83,7 @@ Header set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} !~ /^(www\.)?abog
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
 <FilesMatch "\.html$">
-Header set Cache-Control "public, max-age=300, must-revalidate"
+Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
