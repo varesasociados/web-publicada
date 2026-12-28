@@ -32,6 +32,8 @@ if (campo('web') !== '' || (int) campo('t') < 3) fin(200, true);
 $idioma  = in_array(campo('idioma'), ['es', 'pl', 'en'], true) ? campo('idioma') : 'es';
 $nombre  = linea(campo('nombre'), 100);
 $email   = trim(campo('email'));
+$telefono = linea(campo('telefono'), 40);
+if (!preg_match('/^[0-9+()\s.\/-]{6,40}$/', $telefono)) $telefono = ''; // opcional: si no parece un teléfono, se ignora
 $mensaje = mb_substr(trim(str_replace("\0", '', campo('mensaje'))), 0, 10000);
 if (preg_match('~https?:|www\.|://~i', $nombre)) fin(422, false);
 if ($nombre === '' || $mensaje === '' || campo('acepta') !== '1' || strlen($email) > 200 || !filter_var($email, FILTER_VALIDATE_EMAIL)) fin(422, false);
@@ -97,7 +99,7 @@ $T = [
 
 $urgente = $tema === 'detencion' || $tema === 'menores';
 $etq = ['general' => 'Consulta', 'detencion' => 'URGENTE: posible detención', 'menores' => 'URGENTE: posible sustracción de menores', 'inmueble' => 'Inmueble', 'herencia' => 'Herencia', 'deuda' => 'Deuda'][$tema];
-$cuerpo = "Nombre: $nombre\nCorreo: $email\nIdioma de la página: " . strtoupper($idioma) . "\nTema detectado: $etq\n\n$mensaje\n\n--\nEnviado desde el formulario de abogadosenpolonia.com. Al responder, el correo va directamente al cliente.\n";
+$cuerpo = "Nombre: $nombre\nCorreo: $email\n" . ($telefono !== '' ? "Teléfono: $telefono\n" : '') . "Idioma de la página: " . strtoupper($idioma) . "\nTema detectado: $etq\n\n$mensaje\n\n--\nEnviado desde el formulario de abogadosenpolonia.com. Al responder, el correo va directamente al cliente.\n";
 $entregado = false;
 foreach (DESPACHO as $d)
     $entregado = correo($d, "[Web] $etq: $nombre", $cuerpo, ['Reply-To' => $email] + ($urgente ? ['X-Priority' => '1'] : [])) || $entregado;

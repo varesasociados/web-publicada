@@ -14,7 +14,7 @@ const f=D.getElementById('form');if(f){const L=D.documentElement.lang,ms=D.getEl
 X={es:['Enviando…','Mensaje enviado. Le hemos mandado un correo de confirmación.','No se ha podido enviar. Escríbanos a info@abogadosenpolonia.com o llámenos al +34 636 111 444.'],
 pl:['Wysyłanie…','Wiadomość wysłana. Potwierdzenie przesłaliśmy na podany adres e-mail.','Nie udało się wysłać wiadomości. Prosimy napisać na info@abogadosenpolonia.com lub zadzwonić: +48 884 098 620.'],
 en:['Sending…','Message sent. We have emailed you a confirmation.','Your message could not be sent. Please write to info@abogadosenpolonia.com or call +48 884 098 620.']}[L];
-f.onsubmit=async e=>{e.preventDefault();if(bt.disabled)return;bt.disabled=true;ms.className='';ms.textContent=X[0];const v=i=>D.getElementById(i).value,q=new URLSearchParams({nombre:v('name'),email:v('email'),mensaje:v('message'),web:v('web'),acepta:D.getElementById('c').checked?'1':'',idioma:L,t:Math.round((Date.now()-t0)/1000)});let ok=false;
+f.onsubmit=async e=>{e.preventDefault();if(bt.disabled)return;bt.disabled=true;ms.className='';ms.textContent=X[0];const v=i=>D.getElementById(i).value,q=new URLSearchParams({nombre:v('name'),email:v('email'),telefono:v('phone'),mensaje:v('message'),web:v('web'),acepta:D.getElementById('c').checked?'1':'',idioma:L,t:Math.round((Date.now()-t0)/1000)});let ok=false;
 try{const r=await fetch('/enviar.php',{method:'POST',body:q});ok=r.ok&&(await r.json()).ok===true}catch(_){}
 ms.className=ok?'bien':'mal';ms.textContent=X[ok?1:2];if(ok)f.reset();bt.disabled=false}}
 /* pide al servidor que compruebe si hay una versión nueva (como mucho una vez por minuto) */
