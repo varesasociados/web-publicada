@@ -327,7 +327,6 @@ summary{line-height:1.4;padding-block:9px}@media(max-width:900px){.ciu .side but
 /* v56 euroórdenes en los dos países */
 .eur{scroll-margin-top:60px}.eur .t{max-width:18em;text-wrap:balance}.eur ol{grid-template-columns:repeat(3,1fr)}.eun{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,72px);margin-top:44px;padding-top:28px;border-top:1px solid #d5cab4}.eun p{margin:0;font-size:16.5px;line-height:1.58;color:#454a57}.eun b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}.eun a{display:block;color:var(--blue);font-weight:600;font-size:19px;line-height:1.6}
 @media(max-width:900px){.eur ol{grid-template-columns:1fr}.eun{grid-template-columns:1fr}}
-.mos.m3{grid-template-columns:repeat(3,1fr)}
 /* 28-12-2026: portada algo más baja en ordenador, casos por materia y ficha */
 @media(min-width:901px){.ini .w{min-height:clamp(480px,calc(87vh - 84px),740px)}}
 .casos .nr+.more{display:inline-block;margin-top:18px}.team h3 a{color:inherit;text-decoration:underline;text-decoration-color:#c9a45c;text-underline-offset:4px}
