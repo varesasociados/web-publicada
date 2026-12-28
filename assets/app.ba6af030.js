@@ -31,6 +31,6 @@ new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.5}).observe(u)
 if(!Q)setTimeout(()=>setInterval(()=>{if(vis&&!stop&&!man&&!D.hidden)go(1)},5000),n*2500)})}
 
 /* despacho: las fotos del mosaico se relevan de una en una */
-document.querySelectorAll('.mos').forEach(t=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=[...t.querySelectorAll('.mt,.ml')].filter(x=>x.children.length>1),o=[0,2,1,3];let n=0,T;
-const pasa=()=>{const g=[...c[o[n++%4]].children],k=g.findIndex(x=>x.classList.contains('on')),s=g[(k+1)%g.length];s.loading='eager';(s.decode?s.decode().catch(()=>{}):Promise.resolve()).then(()=>{g[k].classList.remove('on');s.classList.add('on')})};
+document.querySelectorAll('.mos').forEach(t=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=[...t.querySelectorAll('.mt,.ml')].filter(x=>x.children.length>1),o=[0,2,1,3].filter(i=>c[i]);let n=0,T;
+const pasa=()=>{const g=[...c[o[n++%o.length]].children],k=g.findIndex(x=>x.classList.contains('on')),s=g[(k+1)%g.length];s.loading='eager';(s.decode?s.decode().catch(()=>{}):Promise.resolve()).then(()=>{g[k].classList.remove('on');s.classList.add('on')})};
 new IntersectionObserver(e=>{clearInterval(T);if(e[0].isIntersecting)T=setInterval(pasa,2800)},{threshold:.2}).observe(t)});

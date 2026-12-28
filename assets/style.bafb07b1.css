@@ -327,6 +327,7 @@ summary{line-height:1.4;padding-block:9px}@media(max-width:900px){.ciu .side but
 /* v56 euroórdenes en los dos países */
 .eur{scroll-margin-top:60px}.eur .t{max-width:18em;text-wrap:balance}.eur ol{grid-template-columns:repeat(3,1fr)}.eun{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,72px);margin-top:44px;padding-top:28px;border-top:1px solid #d5cab4}.eun p{margin:0;font-size:16.5px;line-height:1.58;color:#454a57}.eun b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}.eun a{display:block;color:var(--blue);font-weight:600;font-size:19px;line-height:1.6}
 @media(max-width:900px){.eur ol{grid-template-columns:1fr}.eun{grid-template-columns:1fr}}
+.mos.m3{grid-template-columns:repeat(3,1fr)}
 
 /* páginas de artículo */
 .art .top{max-width:none;padding-bottom:clamp(20px,2.4vw,32px)}.art .top h1{font-size:clamp(32px,4.2vw,54px);line-height:1.1;max-width:20em;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
