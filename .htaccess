@@ -1,0 +1,53 @@
+# polanddocuments.com. polanddocuments.com se rellena al publicar.
+Options -Indexes -MultiViews
+DirectorySlash Off
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+# Validación de certificados, sin redirecciones
+RewriteRule ^\.well-known/ - [L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+# Una sola dirección: los demás dominios que apunten aquí van al principal
+RewriteCond %{HTTP_HOST} !^www\.polanddocuments\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^nueva\. [NC]
+RewriteRule ^(.*)$ https://www.polanddocuments.com/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{SERVER_PORT} !=443
+RewriteRule ^(.*)$ https://www.polanddocuments.com/$1 [R=301,L,NE]
+# Verificación de Google Search Console: se sirve tal cual (no borrar)
+RewriteRule ^google3b78adc662fb6fcb\.html$ - [L]
+RewriteRule ^(config|cobro)\.json$ - [F,L]
+RewriteCond %{HTTP:Accept-Language} ^es [NC]
+RewriteRule ^$ /es [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^pl [NC]
+RewriteRule ^$ /pl [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^fr [NC]
+RewriteRule ^$ /fr [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^de [NC]
+RewriteRule ^$ /de [R=302,L]
+RewriteRule ^$ /en [R=302,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([a-z0-9/-]+)\.html[\s?]
+RewriteRule ^([a-z0-9/-]+)\.html$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9/-]+)$ $1.html [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.(woff2|css|js|jpe?g|png|ico)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml image/svg+xml
+</IfModule>

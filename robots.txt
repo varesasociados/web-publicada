@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /gestion
+Sitemap: https://www.polanddocuments.com/sitemap.xml
