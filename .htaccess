@@ -9,6 +9,8 @@ RewriteBase /
 # Validación de certificados, sin redirecciones
 RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
+# Foto retirada el 30.12.2026
+RewriteRule ^img/godoy\.jpg$ - [G,L]
 # Una sola dirección: los demás dominios que apunten aquí van al principal
 RewriteCond %{HTTP_HOST} !^www\.adwokaciwhiszpanii\.pl$ [NC]
 RewriteCond %{HTTP_HOST} !^nueva\. [NC]
