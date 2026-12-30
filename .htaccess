@@ -49,6 +49,10 @@ RewriteRule ^es/taxonomy/term/\d+$ %{ENV:B}/es/novedades [R=301,L,QSD]
 RewriteRule ^(pl|en)/taxonomy/term/\d+$ %{ENV:B}/$1/news [R=301,L,QSD]
 RewriteRule ^(es|pl|en)/sitemap\.xml$ %{ENV:B}/sitemap.xml [R=301,L]
 RewriteRule ^es/news/(szybkie-porownanie-podatkowe-miedzy-hiszpania-polska-spolki-i-osoby-samozatrudnione)$ %{ENV:B}/pl/news/$1 [R=301,L]
+# Fichas de Juan Antonio, retiradas el 30-12-2026
+RewriteRule ^es/juan-antonio-godoy-vares$ %{ENV:B}/es/nuestro-despacho [R=301,L]
+RewriteRule ^pl/juan-antonio-godoy-vares$ %{ENV:B}/pl/kancelaria [R=301,L]
+RewriteRule ^en/juan-antonio-godoy-vares$ %{ENV:B}/en/office [R=301,L]
 # Las páginas internas no se abren por su ruta física
 RewriteCond %{THE_REQUEST} \s/paginas/((?:es|pl|en)[^\s?]*?)(?:-p\d+)?\.html[\s?]
 RewriteRule ^paginas/ %{ENV:B}/%1 [R=301,L]
