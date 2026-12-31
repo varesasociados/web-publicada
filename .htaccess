@@ -1,0 +1,79 @@
+# tuexequatur.com
+Options -Indexes -MultiViews
+DirectorySlash Off
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+# Validación de certificados, sin redirecciones
+RewriteRule ^\.well-known/ - [L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+# Una sola dirección: los demás dominios que apunten aquí van al principal
+RewriteCond %{HTTP_HOST} !^www\.tuexequatur\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^nueva\. [NC]
+RewriteRule ^(.*)$ https://www.tuexequatur.com/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{SERVER_PORT} !=443
+RewriteRule ^(.*)$ https://www.tuexequatur.com/$1 [R=301,L,NE]
+# Verificación de Google Search Console
+RewriteRule ^google[0-9a-f]+\.html$ - [L]
+# Direcciones de la web antigua (Jimdo).
+RewriteRule ^espa[^/]*ol-1/comenzar-el-procedimiento/?$ https://www.tuexequatur.com/encargo [R=301,L]
+RewriteRule ^espa[^/]*ol-1/cont[^/]*ctenos/?$ https://www.tuexequatur.com/encargo [R=301,L]
+RewriteRule ^espa[^/]*ol-1(/.*)?$ https://www.tuexequatur.com/ [R=301,L]
+RewriteRule ^fran[^/]*ais-1(/.*)?$ https://www.tuexequatur.com/francais [R=301,L]
+RewriteRule ^english-1(/.*)?$ https://www.tuexequatur.com/english [R=301,L]
+RewriteRule ^menu/(contact-intl|pagos)/?$ https://www.tuexequatur.com/encargo [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?cuba/?$ https://www.tuexequatur.com/exequatur-cuba [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?colombia/?$ https://www.tuexequatur.com/exequatur-colombia [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?venezuela/?$ https://www.tuexequatur.com/exequatur-venezuela [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?estados-unidos/?$ https://www.tuexequatur.com/exequatur-estados-unidos [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?marruecos/?$ https://www.tuexequatur.com/exequatur-marruecos [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?argelia/?$ https://www.tuexequatur.com/exequatur-argelia [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?rusia/?$ https://www.tuexequatur.com/exequatur-rusia [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?argentina/?$ https://www.tuexequatur.com/exequatur-argentina [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?chile/?$ https://www.tuexequatur.com/exequatur-chile [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?uruguay/?$ https://www.tuexequatur.com/exequatur-uruguay [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?paraguay/?$ https://www.tuexequatur.com/exequatur-paraguay [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?brasil/?$ https://www.tuexequatur.com/exequatur-brasil [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?(rep[^/]*-)?dominicana/?$ https://www.tuexequatur.com/exequatur-republica-dominicana [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?m[^/]*xico/?$ https://www.tuexequatur.com/exequatur-mexico [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?ecuador/?$ https://www.tuexequatur.com/exequatur-ecuador [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?per[^/]*/?$ https://www.tuexequatur.com/exequatur-peru [R=301,L]
+RewriteRule ^menu(-management)?/(.*/)?jap[^/]*n/?$ https://www.tuexequatur.com/exequatur-japon [R=301,L]
+RewriteRule ^2013/04/28/exequatur-en-costa-rica/?$ https://www.tuexequatur.com/exequatur-costa-rica [R=301,L]
+RewriteRule ^2014/02/25/posibles-motivos https://www.tuexequatur.com/motivos-denegacion-exequatur [R=301,L]
+RewriteRule ^2013/11/01/audiencia-al-demandado https://www.tuexequatur.com/exequatur-divorcio-mutuo-acuerdo [R=301,L]
+RewriteRule ^2014/02/03/tasas-judiciales https://www.tuexequatur.com/tasas-judiciales-exequatur [R=301,L]
+RewriteRule ^2013/03/18/el-exequatur-en-francia https://www.tuexequatur.com/exequatur-francia [R=301,L]
+RewriteRule ^2013/03/21/exequatur-b https://www.tuexequatur.com/exequatur-belgica [R=301,L]
+RewriteRule ^2016/08/25/|^menu/novedades https://www.tuexequatur.com/guias [R=301,L]
+RewriteRule ^(menu|menu-management|20[0-9][0-9])(/.*)?$ https://www.tuexequatur.com/ [R=301,L]
+RewriteRule ^j/privacy$ https://www.tuexequatur.com/privacidad [R=301,L]
+RewriteRule ^(j|about|sitemap)(/.*)?$ https://www.tuexequatur.com/ [R=301,L]
+# Direcciones con barra final (/english/): a la página sin barra
+RewriteRule ^([a-z0-9-]+)/+$ https://www.tuexequatur.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ https://www.tuexequatur.com/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([a-z0-9-]+)\.html[\s?]
+RewriteRule ^([a-z0-9-]+)\.html$ https://www.tuexequatur.com/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.(woff2|css|js|jpe?g|png|ico)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml image/svg+xml
+</IfModule>
